@@ -1,0 +1,38 @@
+{
+  "name": "Tamás Adorjáni",
+  "role": "Consultant",
+  "location": "Amsterdam, Netherlands",
+  "tagline": "Cloud · Full Stack Engineering · Data & Analytics",
+  "experience_years": 10,
+  "focus": [
+    "Product maturity",
+    "Cloud architecture",
+    "Full stack engineering",
+    "Data & analytics",
+    "High-performing team building"
+  ],
+  "technologies": {
+    "languages": ["Python", "TypeScript", "Java", "Go", "Rust"],
+    "frontend": ["React.js"],
+    "backend": ["Spring Boot", "Kafka"],
+    "cloud": ["AWS", "Azure", "GCP"],
+    "practices": ["Agentic Engineering", "Data & Analytics", "Full Stack Engineering"]
+  },
+  "contact": {
+    "email": "hello@tamas.adorjani.org",
+    "linkedin": "https://www.linkedin.com/in/tamasadorjani",
+    "github": "https://github.com/tamas7"
+  },
+  "open_to": [
+    "Consulting engagements",
+    "Advisory roles",
+    "Technical conversations"
+  ],
+  "agent_access": {
+    "llms_txt": "/llms.txt",
+    "api": "/api/profile",
+    "mcp": "/mcp",
+    "cli": "/card"
+  },
+  "schema": "https://schema.org/Person"
+}
