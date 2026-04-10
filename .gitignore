@@ -1,0 +1,10 @@
+node_modules/
+.output/
+.vinxi/
+dist/
+.env
+.env.local
+bun.lockb
+
+.idea
+.claude
