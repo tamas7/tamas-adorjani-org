@@ -26,7 +26,7 @@ body { background: var(--bg); color: #fff; font-family: 'DM Mono', monospace; fo
 .card, footer { padding-left: 20px; padding-right: 20px; }
 .card  { padding-top: 40px; padding-bottom: 56px; }
 footer { padding-top: 20px; padding-bottom: 20px; border-top: 1px solid #1a1a1a; display: flex; align-items: center; justify-content: space-between; }
-footer p { font-size: 9px; color: #1e1e1e; letter-spacing: .14em; text-transform: uppercase; }
+footer p { font-size: 9px; color: #444; letter-spacing: .14em; text-transform: uppercase; }
 
 /* Tablet ≥ 640px */
 @media (min-width: 640px) {
@@ -49,12 +49,12 @@ footer p { font-size: 9px; color: #1e1e1e; letter-spacing: .14em; text-transform
 /* ── Typography & components ────────────────────────────────────── */
 .tagline { font-size: clamp(11px,1.4vw,14px); letter-spacing: .12em; line-height: 1.8; text-transform: uppercase; margin-bottom: 52px; }
 .tagline-row1 { color: var(--t); display: block; }
-.tagline-row2 { color: #333; display: block; }
+.tagline-row2 { color: #666; display: block; }
 
 .contact-section { border-top: 1px solid #1a1a1a; padding: 36px 0; }
 .col-label { font-size: 9px; color: var(--t); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 22px; display: block; }
 
-.row-item { display: flex; align-items: baseline; gap: 12px; font-size: 12px; letter-spacing: .05em; padding: 3px 0; text-decoration: none; color: #444; }
+.row-item { display: flex; align-items: baseline; gap: 12px; font-size: 12px; letter-spacing: .05em; padding: 3px 0; text-decoration: none; color: #888; }
 .row-item + .row-item { margin-top: 2px; }
 .row-label { font-size: 9px; color: var(--t); letter-spacing: .14em; text-transform: uppercase; width: 56px; flex-shrink: 0; }
 .row-value { display: inline; padding: 1px 4px; transition: background .18s, color .18s; line-height: 1.8; }
@@ -68,7 +68,7 @@ footer p { font-size: 9px; color: #1e1e1e; letter-spacing: .14em; text-transform
 
 .agent-section { border-top: 1px solid #1a1a1a; padding: 36px 0 0; }
 .agent-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.agent-link { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #333; text-decoration: none; padding: 4px 10px; border: 1px solid #222; transition: color .15s, border-color .15s; }
+.agent-link { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #666; text-decoration: none; padding: 4px 10px; border: 1px solid #333; transition: color .15s, border-color .15s; }
 .agent-link:hover { color: var(--t); border-color: var(--t); }
 
 /* ── Animation switcher ──────────────────────────────────────────── */

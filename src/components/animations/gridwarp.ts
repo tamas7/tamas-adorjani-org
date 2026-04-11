@@ -45,8 +45,8 @@ export const gridWarpAnimation: AnimationFactory = (ctx, { bgCol, fgCol, COLS, R
         for (let gx = 0; gx < GW; gx++) {
           const ax = dispX[gy * GW + gx];
           const ay = dispY[gy * GW + gx];
-          if (gx + 1 < GW) drawLine(ax, ay, dispX[gy * GW + gx + 1], dispY[gy * GW + gx + 1]);
-          if (gy + 1 < GH) drawLine(ax, ay, dispX[(gy + 1) * GW + gx], dispY[(gy + 1) * GW + gx]);
+          if (gx + 1 < GW) line(ax, ay, dispX[gy * GW + gx + 1], dispY[gy * GW + gx + 1]);
+          if (gy + 1 < GH) line(ax, ay, dispX[(gy + 1) * GW + gx], dispY[(gy + 1) * GW + gx]);
         }
       }
 
