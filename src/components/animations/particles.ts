@@ -1,3 +1,4 @@
+import { drawLine } from './utils';
 import type { AnimationFactory } from './types';
 
 const N            = 42;
@@ -20,19 +21,8 @@ export const particlesAnimation: AnimationFactory = (ctx, { bgCol, fgCol, COLS, 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  const drawLine = (ax: number, ay: number, bx: number, by: number, ch: string) => {
-    let x0=Math.round(ax), y0=Math.round(ay), x1=Math.round(bx), y1=Math.round(by);
-    const dx=Math.abs(x1-x0), dy=Math.abs(y1-y0), sx=x0<x1?1:-1, sy=y0<y1?1:-1;
-    let e = dx - dy;
-    for (let i = 0; i < 500; i++) {
-      if (x0 >= 0 && x0 < COLS && y0 >= 0 && y0 < ROWS)
-        ctx.fillText(ch, x0 * CW_PX + CW_PX / 2, y0 * CH_PX + CH_PX / 2);
-      if (x0 === x1 && y0 === y1) break;
-      const e2 = 2 * e;
-      if (e2 > -dy) { e -= dy; x0 += sx; }
-      if (e2 <  dx) { e += dx; y0 += sy; }
-    }
-  };
+  const line = (ax: number, ay: number, bx: number, by: number, ch: string) =>
+    drawLine(ctx, ax, ay, bx, by, ch, COLS, ROWS, CW_PX, CH_PX);
 
   return {
     name: 'Particles',
@@ -61,7 +51,7 @@ export const particlesAnimation: AnimationFactory = (ctx, { bgCol, fgCol, COLS, 
           if (dist > CONNECT_DIST) continue;
           const intensity = 1 - dist / CONNECT_DIST;
           const ch = EDGE_CHARS[Math.floor(intensity * (EDGE_CHARS.length - 1))];
-          drawLine(particles[i].x, particles[i].y, particles[j].x, particles[j].y, ch);
+          line(particles[i].x, particles[i].y, particles[j].x, particles[j].y, ch);
         }
       }
 

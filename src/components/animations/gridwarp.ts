@@ -1,3 +1,4 @@
+import { drawLine } from './utils';
 import type { AnimationFactory } from './types';
 
 // Spacing between grid nodes (in character cells)
@@ -5,6 +6,8 @@ const SPC_X = 5;
 const SPC_Y = 3;
 
 export const gridWarpAnimation: AnimationFactory = (ctx, { bgCol, fgCol, COLS, ROWS, CW_PX, CH_PX, CW, CH }) => {
+  const line = (ax: number, ay: number, bx: number, by: number) =>
+    drawLine(ctx, ax, ay, bx, by, '.', COLS, ROWS, CW_PX, CH_PX);
   const GW = Math.floor(COLS / SPC_X) + 2;
   const GH = Math.floor(ROWS / SPC_Y) + 2;
 
@@ -15,20 +18,6 @@ export const gridWarpAnimation: AnimationFactory = (ctx, { bgCol, fgCol, COLS, R
   // Pre-compute displaced positions for each grid node
   const dispX = new Float32Array(GW * GH);
   const dispY = new Float32Array(GW * GH);
-
-  const drawLine = (ax: number, ay: number, bx: number, by: number) => {
-    let x0=Math.round(ax), y0=Math.round(ay), x1=Math.round(bx), y1=Math.round(by);
-    const dx=Math.abs(x1-x0), dy=Math.abs(y1-y0), sx=x0<x1?1:-1, sy=y0<y1?1:-1;
-    let e = dx - dy;
-    for (let i = 0; i < 200; i++) {
-      if (x0 >= 0 && x0 < COLS && y0 >= 0 && y0 < ROWS)
-        ctx.fillText('.', x0 * CW_PX + CW_PX / 2, y0 * CH_PX + CH_PX / 2);
-      if (x0 === x1 && y0 === y1) break;
-      const e2 = 2 * e;
-      if (e2 > -dy) { e -= dy; x0 += sx; }
-      if (e2 <  dx) { e += dx; y0 += sy; }
-    }
-  };
 
   return {
     name: 'Grid Warp',

@@ -58,7 +58,7 @@ export const golAnimation: AnimationFactory = (ctx, { bgCol, fgCol, COLS, ROWS, 
 
   return {
     name: 'Life',
-    frame(t) {
+    frame(t: number) {
       if (prevT < 0) { prevT = t; }
       acc += t - prevT;
       prevT = t;

@@ -2,12 +2,10 @@ import { onMount, onCleanup } from 'solid-js';
 import AnimatedHero from './components/AnimatedHero';
 
 export default function App() {
-  let rowValues!: HTMLElement[];
-
   onMount(() => {
     if (!window.matchMedia('(pointer: coarse)').matches) return;
 
-    rowValues = Array.from(document.querySelectorAll<HTMLElement>('.row-value'));
+    const rowValues = Array.from(document.querySelectorAll<HTMLElement>('.row-value'));
 
     function updateActive() {
       const mid = window.innerHeight / 2;

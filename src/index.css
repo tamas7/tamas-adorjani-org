@@ -12,6 +12,8 @@ body { background: var(--bg); color: #fff; font-family: 'DM Mono', monospace; fo
   .contact-section { border-color: #e5e5e5 !important; }
   .agent-section { border-color: #e5e5e5 !important; }
   footer p { color: #ccc !important; }
+  .agent-link { color: #999; border-color: #ddd; }
+  .anim-switcher { background: rgba(245,245,240,0.75); }
 }
 
 /* ── Canvas ─────────────────────────────────────────────────────── */
@@ -53,7 +55,6 @@ footer p { font-size: 9px; color: #1e1e1e; letter-spacing: .14em; text-transform
 .col-label { font-size: 9px; color: var(--t); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 22px; display: block; }
 
 .row-item { display: flex; align-items: baseline; gap: 12px; font-size: 12px; letter-spacing: .05em; padding: 3px 0; text-decoration: none; color: #444; }
-@media (prefers-color-scheme: light) { .row-item { color: #777; } }
 .row-item + .row-item { margin-top: 2px; }
 .row-label { font-size: 9px; color: var(--t); letter-spacing: .14em; text-transform: uppercase; width: 56px; flex-shrink: 0; }
 .row-value { display: inline; padding: 1px 4px; transition: background .18s, color .18s; line-height: 1.8; }
@@ -68,7 +69,6 @@ footer p { font-size: 9px; color: #1e1e1e; letter-spacing: .14em; text-transform
 .agent-section { border-top: 1px solid #1a1a1a; padding: 36px 0 0; }
 .agent-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .agent-link { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #333; text-decoration: none; padding: 4px 10px; border: 1px solid #222; transition: color .15s, border-color .15s; }
-@media (prefers-color-scheme: light) { .agent-link { color: #999; border-color: #ddd; } }
 .agent-link:hover { color: var(--t); border-color: var(--t); }
 
 /* ── Animation switcher ──────────────────────────────────────────── */
@@ -83,9 +83,6 @@ footer p { font-size: 9px; color: #1e1e1e; letter-spacing: .14em; text-transform
   padding: 4px 12px;
   background: rgba(0,0,0,0.5);
   white-space: nowrap;
-}
-@media (prefers-color-scheme: light) {
-  .anim-switcher { background: rgba(245,245,240,0.75); }
 }
 .anim-arrow {
   background: none;

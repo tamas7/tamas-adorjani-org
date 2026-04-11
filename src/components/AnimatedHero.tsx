@@ -1,8 +1,8 @@
 import { createSignal, onMount, onCleanup, createEffect } from 'solid-js';
-import { terrainAnimation   } from './animations/terrain';
-import { gridWarpAnimation  } from './animations/gridwarp';
-import { rippleAnimation    } from './animations/ripple';
-import { golAnimation       } from './animations/gol';
+import { terrainAnimation } from './animations/terrain';
+import { gridWarpAnimation } from './animations/gridwarp';
+import { rippleAnimation } from './animations/ripple';
+import { golAnimation } from './animations/gol';
 import { particlesAnimation } from './animations/particles';
 import type { AnimationFactory } from './animations/types';
 
@@ -22,14 +22,13 @@ export default function AnimatedHero() {
   const next = () => setIdx(i => (i + 1) % ANIMATIONS.length);
 
   onMount(() => {
-    const canvas = canvasRef;
-    const ctx    = canvas.getContext('2d')!;
+    const ctx = canvasRef.getContext('2d')!;
     const isLight = window.matchMedia('(prefers-color-scheme: light)').matches;
 
     const COLS=80, ROWS=36;
     const CW=1080, CH=720;
     const CW_PX=CW/COLS, CH_PX=CH/ROWS; // 13.5 × 20
-    canvas.width=CW; canvas.height=CH;
+    canvasRef.width=CW; canvasRef.height=CH;
 
     const opts = {
       bgCol: isLight ? '#F5F5F0' : '#000000',
