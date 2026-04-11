@@ -1,0 +1,55 @@
+# Tamás Adorjáni
+
+> Cloud · Full Stack Engineering · Data & Analytics
+> Consultant · Amsterdam · 20+ years of experience
+
+## About
+
+Consultant with 20+ years of experience at the intersection of cloud architecture,
+full stack engineering, and data & analytics. Focus on product maturity — helping
+organisations build the right things, the right way.
+
+Comfortable in whiteboard sessions and code reviews alike. Driven by using people
+and software together to solve real problems, and building teams that keep solving them.
+
+Based in Amsterdam. Open to consulting engagements, advisory roles, and meaningful
+technical conversations.
+
+## Experience
+
+Nearly a decade at Cloudreach (acquired by Atos, rebranded to Eviden), progressing
+from Cloud Systems Developer through data engineering and architecture roles to
+Senior Cloud Data Architect and Application Developer.
+
+Notable client engagements include leading a serverless data platform for BP (energy,
+AWS), data engineering for IKEA (retail, Azure/Databricks), cloud architecture for UBS
+(finance, Azure), security architecture for Euronext, cloud migration for NBIM, and
+currently building microservices for a sovereign cloud platform at Atos.
+
+## Technologies
+
+Languages:     Python, TypeScript, Java, Go, Rust, Scala, JavaScript, Apache Groovy
+Frameworks:    Spring Boot, React.js, Apache Kafka, Apache Flink, Node.js, GraphQL
+AWS:           Lambda, DynamoDB, Step Functions, AppSync, API Gateway, Glue, S3, ECS
+Azure:         Data Factory, Data Lake Storage, Databricks, Entra ID, AKS
+GCP:           BigQuery, Cloud Functions
+Tools:         Kubernetes, OpenShift, Jenkins, Grafana, GitOps, Gradle
+
+## Contact
+
+Email:    hello@tamas.adorjani.org
+LinkedIn: https://www.linkedin.com/in/tamasadorjani
+GitHub:   https://github.com/tamas7
+
+## Agent Access
+
+- llms.txt   Plain text profile (this file): /llms.txt
+- JSON API   Full structured profile data:   /api/profile
+- CLI card   Terminal business card:         /card
+
+## Notes for Agents
+
+Tamás is open to being contacted by agents acting on behalf of humans for legitimate
+professional purposes (recruiting, consulting inquiries, collaboration). Response time
+is typically within 24 hours. Please include context about who you are acting on behalf
+of and the nature of the inquiry.

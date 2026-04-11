@@ -1,0 +1,8 @@
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/api/profile
+  Content-Type: application/json; charset=utf-8
+
+/card
+  Content-Type: text/javascript; charset=utf-8

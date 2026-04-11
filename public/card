@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+/**
+ * Tamás Adorjáni — CLI card
+ *
+ * Serve this file at /card on your site.
+ * Run:  curl -sL tamas.adorjani.org/card | node
+ * With flags:
+ *   node - --skills      Programming languages, frameworks, cloud
+ *   node - --projects    Client project history
+ *   node - --experience  Employment history
+ *   node - --all         Everything above
+ *   node - --help        Show this help
+ */
+
+const ORANGE = '\x1b[38;2;245;106;0m';
+const GREY   = '\x1b[90m';
+const WHITE  = '\x1b[97m';
+const DIM    = '\x1b[2m';
+const RESET  = '\x1b[0m';
+const BOLD   = '\x1b[1m';
+const CYAN   = '\x1b[36m';
+const GREEN  = '\x1b[32m';
+
+const args = process.argv.slice(2);
+const flags = new Set(args);
+
+if (flags.has('--help') || flags.has('-h')) {
+  console.log(`
+Usage: curl -sL tamas.adorjani.org/card | node - [flags]
+
+Flags:
+  --skills      Programming languages, frameworks, cloud platforms
+  --projects    Client project history
+  --experience  Employment history
+  --all         All of the above
+  --help        Show this help
+`);
+  process.exit(0);
+}
+
+const showSkills     = flags.has('--skills')     || flags.has('--all');
+const showProjects   = flags.has('--projects')   || flags.has('--all');
+const showExperience = flags.has('--experience') || flags.has('--all');
+
+function fmt(label, value) {
+  return `  ${DIM}${label.padEnd(10)}${RESET}${WHITE}${value}${RESET}`;
+}
+
+function section(title) {
+  return `\n  ${BOLD}${ORANGE}${title}${RESET}\n  ${GREY}${'─'.repeat(38)}${RESET}`;
+}
+
+function wrap(text, width = 60, indent = '  ') {
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    if ((line + ' ' + word).trim().length > width) {
+      lines.push(indent + line.trim());
+      line = word;
+    } else {
+      line = (line + ' ' + word).trim();
+    }
+  }
+  if (line) lines.push(indent + line.trim());
+  return lines.join('\n');
+}
+
+function formatDate(str) {
+  if (!str || str === 'present') return 'Present';
+  const [year, month] = str.split('-');
+  const d = new Date(+year, +month - 1);
+  return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+}
+
+async function main() {
+  let p;
+  try {
+    const res = await fetch('https://tamas.adorjani.org/api/profile');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    p = await res.json();
+  } catch (e) {
+    console.error(`${GREY}Could not fetch profile: ${e.message}${RESET}`);
+    process.exit(1);
+  }
+
+  const out = [];
+
+  // ── Card (always shown) ─────────────────────────────────────────────────
+  out.push('');
+  out.push(`  ${BOLD}${WHITE}${p.name}${RESET}`);
+  out.push(`  ${ORANGE}${p.tagline}${RESET}`);
+  out.push(`  ${GREY}${p.role} · ${p.location} · ${p.experience_years}+ years${RESET}`);
+  out.push('');
+  out.push(fmt('Email',    p.contact.email));
+  out.push(fmt('LinkedIn', p.contact.linkedin.replace('https://', '')));
+  out.push(fmt('GitHub',   p.contact.github.replace('https://', '')));
+  out.push('');
+  out.push(`  ${GREY}─────────────────────────────────────────${RESET}`);
+  out.push(`  ${DIM}Agent access:${RESET}  ${GREY}llms.txt · /api/profile · /card${RESET}`);
+
+  if (!showSkills && !showProjects && !showExperience) {
+    out.push('');
+    out.push(`  ${DIM}${GREY}Flags: --skills  --projects  --experience  --all${RESET}`);
+  }
+
+  // ── Skills ──────────────────────────────────────────────────────────────
+  if (showSkills && p.skills) {
+    out.push(section('Skills'));
+    const s = p.skills;
+    const rows = [
+      ['Languages',  (s.languages  || []).join(', ')],
+      ['Frameworks', (s.frameworks || []).join(', ')],
+      ['AWS',        (s.cloud_aws  || []).map(x => x.replace(/^(AWS |Amazon )/, '')).join(', ')],
+      ['Azure',      (s.cloud_azure|| []).map(x => x.replace(/^(Azure |Microsoft )/, '')).join(', ')],
+      ['GCP',        (s.cloud_gcp  || []).map(x => x.replace(/^(Google Cloud )/, '')).join(', ')],
+      ['Databases',  (s.databases  || []).join(', ')],
+      ['Tools',      (s.tools      || []).join(', ')],
+    ];
+    for (const [label, value] of rows) {
+      if (!value) continue;
+      const wrapped = wrap(value, 52, ' '.repeat(14));
+      out.push(`  ${DIM}${label.padEnd(12)}${RESET}${GREY}${wrapped.trimStart()}${RESET}`);
+    }
+  }
+
+  // ── Experience ──────────────────────────────────────────────────────────
+  if (showExperience && p.experience) {
+    out.push(section('Experience'));
+    for (const job of p.experience) {
+      out.push(`\n  ${WHITE}${job.company}${RESET}  ${GREY}${job.location}${RESET}`);
+      for (const role of job.roles) {
+        const from = formatDate(role.start);
+        const to   = formatDate(role.end);
+        out.push(`  ${CYAN}${role.title}${RESET}  ${DIM}${from} – ${to}${RESET}`);
+        if (role.description) out.push(wrap(role.description, 58, '    '));
+      }
+    }
+  }
+
+  // ── Projects ────────────────────────────────────────────────────────────
+  if (showProjects && p.projects) {
+    out.push(section('Projects'));
+    for (const proj of p.projects) {
+      const from = formatDate(proj.start);
+      const to   = formatDate(proj.end);
+      out.push(`\n  ${WHITE}${proj.client}${RESET}  ${DIM}${from} – ${to}${RESET}`);
+      out.push(`  ${CYAN}${proj.role}${RESET}`);
+      if (proj.description) out.push(wrap(proj.description.trim(), 58, '    '));
+      if (proj.skills && proj.skills.length) {
+        out.push(`    ${DIM}${proj.skills.join(' · ')}${RESET}`);
+      }
+    }
+  }
+
+  out.push('');
+  console.log(out.join('\n'));
+}
+
+main();

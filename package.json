@@ -1,0 +1,24 @@
+{
+  "name": "tamas-adorjani-org",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "dev": "node scripts/generate.js && vite",
+    "build": "node scripts/generate.js && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "typescript": "^6.0.2",
+    "vite": "^6.0.0",
+    "vite-plugin-solid": "^2.11.12"
+  },
+  "engines": {
+    "bun": ">=1.1"
+  },
+  "packageManager": "bun@1.2.0",
+  "dependencies": {
+    "solid-js": "^1.9.12"
+  }
+}
