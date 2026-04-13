@@ -14,7 +14,7 @@ const ANIMATIONS: { factory: AnimationFactory; label: string }[] = [
   { factory: particlesAnimation, label: 'Particles' },
 ];
 
-export default function AnimatedHero() {
+export default function AnimatedHero(props: { isLight: () => boolean }) {
   let canvasRef!: HTMLCanvasElement;
   const [idx, setIdx] = createSignal(0);
 
@@ -23,23 +23,24 @@ export default function AnimatedHero() {
 
   onMount(() => {
     const ctx = canvasRef.getContext('2d')!;
-    const isLight = window.matchMedia('(prefers-color-scheme: light)').matches;
 
     const COLS=80, ROWS=36;
     const CW=1080, CH=720;
-    const CW_PX=CW/COLS, CH_PX=CH/ROWS; // 13.5 × 20
+    const CW_PX=CW/COLS, CH_PX=CH/ROWS;
     canvasRef.width=CW; canvasRef.height=CH;
-
-    const opts = {
-      bgCol: isLight ? '#F5F5F0' : '#000000',
-      fgCol: isLight ? '#888888' : '#555555',
-      COLS, ROWS, CW_PX, CH_PX,
-      RAMP: ' .`,-~:;=+oO0#@',
-      CW, CH,
-    };
 
     createEffect(() => {
       const current = idx();
+      const isLight = props.isLight();
+
+      const opts = {
+        bgCol: isLight ? '#F5F5F0' : '#000000',
+        fgCol: isLight ? '#888888' : '#555555',
+        COLS, ROWS, CW_PX, CH_PX,
+        RAMP: ' .`,-~:;=+oO0#@',
+        CW, CH,
+      };
+
       let localRafId: number;
       let t = 0;
       const anim = ANIMATIONS[current].factory(ctx, opts);

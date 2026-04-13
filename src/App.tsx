@@ -1,7 +1,19 @@
-import { onMount, onCleanup } from 'solid-js';
+import { onMount, onCleanup, createSignal, createEffect } from 'solid-js';
 import AnimatedHero from './components/AnimatedHero';
 
 export default function App() {
+  const stored = localStorage.getItem('theme') as 'dark' | 'light' | null;
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+  const [theme, setTheme] = createSignal<'dark' | 'light'>(stored ?? (systemLight ? 'light' : 'dark'));
+
+  createEffect(() => { document.documentElement.dataset.theme = theme(); });
+
+  const toggle = () => {
+    const next = theme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem('theme', next);
+  };
+
   onMount(() => {
     if (!window.matchMedia('(pointer: coarse)').matches) return;
 
@@ -30,7 +42,7 @@ export default function App() {
 
   return (
     <>
-      <AnimatedHero />
+      <AnimatedHero isLight={() => theme() === 'light'} />
 
       <div class="card">
         <p class="tagline">
@@ -66,6 +78,10 @@ export default function App() {
 
       <footer>
         <p>Tamás Adorjáni · Amsterdam</p>
+        <button class="theme-toggle" onClick={toggle} aria-label={`Switch to ${theme() === 'dark' ? 'light' : 'dark'} mode`}>
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb" /></span>
+          <span class="theme-toggle-label">{theme() === 'dark' ? 'Dark' : 'Light'}</span>
+        </button>
         <p>© 2026</p>
       </footer>
     </>

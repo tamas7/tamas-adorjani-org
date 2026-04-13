@@ -1,20 +1,8 @@
 :root { --t: #F56A00; --bg: #000000; --ascii: #555555; }
-@media (prefers-color-scheme: light) { :root { --bg: #F5F5F0; --ascii: #888888; } }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { overflow-x: hidden; }
 body { background: var(--bg); color: #fff; font-family: 'DM Mono', monospace; font-weight: 300; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-
-@media (prefers-color-scheme: light) {
-  body { color: #111; }
-  .tagline-row2 { color: #bbb !important; }
-  .row-item { color: #777; }
-  .contact-section { border-color: #e5e5e5 !important; }
-  .agent-section { border-color: #e5e5e5 !important; }
-  footer p { color: #ccc !important; }
-  .agent-link { color: #999; border-color: #ddd; }
-  .anim-switcher { background: rgba(245,245,240,0.75); }
-}
 
 /* ── Canvas ─────────────────────────────────────────────────────── */
 .ascii-wrap { position: relative; border-bottom: 1px solid #1a1a1a; background: var(--bg); }
@@ -71,6 +59,14 @@ footer p { font-size: 9px; color: #444; letter-spacing: .14em; text-transform: u
 .agent-link { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #666; text-decoration: none; padding: 4px 10px; border: 1px solid #333; transition: color .15s, border-color .15s; }
 .agent-link:hover { color: var(--t); border-color: var(--t); }
 
+/* ── Theme toggle ────────────────────────────────────────────────── */
+.theme-toggle { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; color: #444; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; padding: 0; transition: color .15s; }
+.theme-toggle:hover { color: var(--t); }
+.theme-toggle-track { width: 28px; height: 16px; border: 1px solid #444; border-radius: 8px; position: relative; flex-shrink: 0; transition: border-color .2s; }
+.theme-toggle:hover .theme-toggle-track { border-color: var(--t); }
+.theme-toggle-thumb { width: 10px; height: 10px; background: #444; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform .2s, background .2s; }
+.theme-toggle:hover .theme-toggle-thumb { background: var(--t); }
+
 /* ── Animation switcher ──────────────────────────────────────────── */
 .anim-switcher {
   position: absolute;
@@ -81,30 +77,56 @@ footer p { font-size: 9px; color: #444; letter-spacing: .14em; text-transform: u
   align-items: center;
   gap: 10px;
   padding: 4px 12px;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.85);
   white-space: nowrap;
 }
-.anim-arrow {
-  background: none;
-  border: none;
-  color: #666;
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 2px 2px;
-  transition: color .15s;
-}
+.anim-arrow { background: none; border: none; color: #666; font-family: 'DM Mono', monospace; font-size: 13px; line-height: 1; cursor: pointer; padding: 2px 2px; transition: color .15s; }
 .anim-arrow:hover { color: var(--t); }
 .anim-dots { display: flex; gap: 5px; align-items: center; }
 .anim-dot { width: 5px; height: 5px; border-radius: 50%; background: #444; cursor: pointer; transition: background .2s; flex-shrink: 0; }
 .anim-dot.active { background: var(--t); }
-.anim-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #666;
-  min-width: 60px;
-  text-align: center;
+.anim-label { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: #666; min-width: 60px; text-align: center; }
+
+/* ── Light theme (system preference, not overridden to dark) ─────── */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --bg: #F5F5F0; --ascii: #888888; }
+  :root:not([data-theme="dark"]) body { color: #111; }
+  :root:not([data-theme="dark"]) .tagline-row2 { color: #bbb; }
+  :root:not([data-theme="dark"]) .row-item { color: #777; }
+  :root:not([data-theme="dark"]) .contact-section { border-color: #e5e5e5; }
+  :root:not([data-theme="dark"]) .agent-section { border-color: #e5e5e5; }
+  :root:not([data-theme="dark"]) footer p { color: #ccc; }
+  :root:not([data-theme="dark"]) .theme-toggle { color: #ccc; }
+  :root:not([data-theme="dark"]) .theme-toggle:hover { color: var(--t); }
+  :root:not([data-theme="dark"]) .theme-toggle-track { border-color: #ccc; }
+  :root:not([data-theme="dark"]) .theme-toggle:hover .theme-toggle-track { border-color: var(--t); }
+  :root:not([data-theme="dark"]) .theme-toggle-thumb { transform: translateX(12px); background: #ccc; }
+  :root:not([data-theme="dark"]) .theme-toggle:hover .theme-toggle-thumb { background: var(--t); }
+  :root:not([data-theme="dark"]) .agent-link { color: #999; border-color: #ddd; }
+  :root:not([data-theme="dark"]) .anim-switcher { background: rgba(230,230,226,0.85); }
+  :root:not([data-theme="dark"]) .anim-arrow { color: #222; }
+  :root:not([data-theme="dark"]) .anim-label { color: #222; }
+  :root:not([data-theme="dark"]) .anim-dot { background: #666; }
+  :root:not([data-theme="dark"]) .anim-dot.active { background: var(--t); }
 }
+
+/* ── Light theme (manual override) ──────────────────────────────── */
+:root[data-theme="light"] { --bg: #F5F5F0; --ascii: #888888; }
+:root[data-theme="light"] body { color: #111; }
+:root[data-theme="light"] .tagline-row2 { color: #bbb; }
+:root[data-theme="light"] .row-item { color: #777; }
+:root[data-theme="light"] .contact-section { border-color: #e5e5e5; }
+:root[data-theme="light"] .agent-section { border-color: #e5e5e5; }
+:root[data-theme="light"] footer p { color: #ccc; }
+:root[data-theme="light"] .theme-toggle { color: #ccc; }
+:root[data-theme="light"] .theme-toggle:hover { color: var(--t); }
+:root[data-theme="light"] .theme-toggle-track { border-color: #ccc; }
+:root[data-theme="light"] .theme-toggle:hover .theme-toggle-track { border-color: var(--t); }
+:root[data-theme="light"] .theme-toggle-thumb { transform: translateX(12px); background: #ccc; }
+:root[data-theme="light"] .theme-toggle:hover .theme-toggle-thumb { background: var(--t); }
+:root[data-theme="light"] .agent-link { color: #999; border-color: #ddd; }
+:root[data-theme="light"] .anim-switcher { background: rgba(230,230,226,0.85); }
+:root[data-theme="light"] .anim-arrow { color: #222; }
+:root[data-theme="light"] .anim-label { color: #222; }
+:root[data-theme="light"] .anim-dot { background: #666; }
+:root[data-theme="light"] .anim-dot.active { background: var(--t); }
